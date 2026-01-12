@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        input[type="radio"] {
+            width: auto;
+        }
+
+        input[type="submit"] {
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: darkblue;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            let firstName = document.getElementById("fname").value.trim();
+            let lastName = document.getElementById("lname").value.trim();
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("cpassword").value;
+            let email = document.getElementById("email").value.trim();
+            let mobile = document.getElementById("mobile").value.trim();
+            let address = document.getElementById("address").value.trim();
+            let dob = document.getElementById("dob").value;
+            let genderMale = document.getElementById("male").checked;
+            let genderFemale = document.getElementById("female").checked;
+
+            let namePattern = /^[A-Za-z]+$/;
+
+            if (!namePattern.test(firstName) || firstName.length < 6) {
+                alert("First Name must contain only alphabets and must be at least 6 characters.");
+                return false;
+            }
+
+            if (!namePattern.test(lastName)) {
+                alert("Last Name must contain only alphabets.");
+                return false;
+            }
+
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters.");
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match.");
+                return false;
+            }
+
+            let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
+            if (!emailPattern.test(email)) {
+                alert("Invalid Email Format.");
+                return false;
+            }
+
+            let mobilePattern = /^[0-9]{10}$/;
+            if (!mobilePattern.test(mobile)) {
+                alert("Mobile Number must contain exactly 10 digits.");
+                return false;
+            }
+
+            if (dob === "") {
+                alert("Please select Date of Birth.");
+                return false;
+            }
+
+            if (!genderMale && !genderFemale) {
+                alert("Please select your gender.");
+                return false;
+            }
+
+            if (address === "") {
+                alert("Address cannot be empty.");
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+
+</head>
+<body>
+
+    <div class="container">
+        <h2>Registration Form</h2>
+
+        <form onsubmit="return validateForm()">
+
+            <label>First Name:</label>
+            <input type="text" id="fname">
+
+            <label>Last Name:</label>
+            <input type="text" id="lname">
+
+            <label>Password:</label>
+            <input type="password" id="password">
+
+            <label>Confirm Password:</label>
+            <input type="password" id="cpassword">
+
+            <label>Email:</label>
+            <input type="text" id="email">
+
+            <label>Mobile Number:</label>
+            <input type="text" id="mobile">
+
+            <label>Date of Birth:</label>
+            <input type="date" id="dob">
+
+            <label>Gender:</label><br>
+            <input type="radio" id="male" name="gender"> Male
+            <input type="radio" id="female" name="gender"> Female
+            <br><br>
+
+            <label>Address:</label>
+            <textarea id="address" rows="4"></textarea>
+
+            <input type="submit" value="Register">
+        </form>
+    </div>
+
+</body>
+</html>
